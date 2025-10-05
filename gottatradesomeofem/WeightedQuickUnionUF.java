@@ -36,7 +36,7 @@ public class WeightedQuickUnionUF {
 		return find(p) == find(q);
 	}
 
-	private int find(int p) { // Follow links to find a root.
+	public int find(int p) { // Follow links to find a root.
 		while (p != id[p])
 			p = id[p];
 		return p;

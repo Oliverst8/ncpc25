@@ -17,19 +17,21 @@ public class gottatradesomeofem {
 		int[] color = new int[n];
 		HashSet<Integer> visited = new HashSet<>();
 		for (int i = 1; i < n; i++) {
-			if (visited.contains(i))
+			var j = uf.find(i);
+			if (visited.contains(j))
 				continue;
 
-			visited.add(i);
+			visited.add(j);
 			int count = 1;
-			var list = uf.friends.get(i);
-			color[i] = count > k ? 1 : count++;
+			var list = uf.friends.get(j);
+			color[j] = count > k ? 1 : count++;
 			for (int f : list) {
 				visited.add(f);
 				color[f] = count > k ? 1 : count++;
 			}
 			if (count <= k) {
 				System.out.println("impossible");
+				scanner.close();
 				return;
 			}
 		}
@@ -37,6 +39,7 @@ public class gottatradesomeofem {
 			System.out.print(color[i] + " ");
 
 		}
+		scanner.close();
 
 	}
 }
